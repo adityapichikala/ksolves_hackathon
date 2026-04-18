@@ -28,20 +28,37 @@ The ShopWave Agent is a Python-based autonomous support system that reads incomi
 pip install -r requirements.txt
 ```
 
-### 2. Start Ollama (local development only)
+### 2. Environment Variables
+
+Create a `.env` file in the root directory (copy from `.env.example`):
+
+```bash
+cp .env.example .env
+```
+
+Then edit `.env` and add your Google Gemini API key:
+
+```bash
+GEMINI_API_KEY="your_actual_api_key_here"
+ENV="local"
+```
+
+> **Important:** Never commit `.env` to version control — it is listed in `.gitignore`.
+
+### 3. Start Ollama (local development only)
 
 ```bash
 ollama serve
 ollama pull minimax-2.7
 ```
 
-### 3. Configure environment
+### 4. Run the agent
 
 ```bash
 # Local development (Minimax 2.7 via Ollama)
 ENV=local python main.py
 
-# Production (Google Gemini 2.0)
+# Production (Google Gemini 2.0 — requires GEMINI_API_KEY in .env)
 ENV=prod python main.py
 ```
 

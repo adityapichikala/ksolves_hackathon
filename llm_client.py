@@ -205,6 +205,7 @@ def _ollama_request(prompt: str, tools: list[dict] | None = None) -> dict:
 def _gemini_request(prompt: str, tools: list[dict] | None = None) -> dict:
     """
     Send a generate request to Gemini 2.0 via Google GenAI SDK.
+    The GEMINI_API_KEY environment variable must be set.
     """
     try:
         from google import genai
@@ -213,7 +214,14 @@ def _gemini_request(prompt: str, tools: list[dict] | None = None) -> dict:
             "google-genai SDK not installed. Run: pip install google-genai"
         )
 
-    client = genai.Client()
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        raise LLMError(
+            "GEMINI_API_KEY environment variable is not set. "
+            "Copy .env.example to .env and add your API key."
+        )
+
+    client = genai.Client(api_key=api_key)
 
     gemini_tools = None
     if tools:

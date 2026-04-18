@@ -1,8 +1,11 @@
 services:
   agent:
     build: .
+    env_file:
+      - .env
     environment:
-      ENV: local
+      - ENV=${ENV:-local}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
     volumes:
       - .:/app
     # audit_log.json and dead_letter_queue.json are written to /app (the host directory)
