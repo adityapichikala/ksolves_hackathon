@@ -1,0 +1,9 @@
+services:
+  agent:
+    build: .
+    environment:
+      ENV: local
+    volumes:
+      - .:/app
+    # audit_log.json and dead_letter_queue.json are written to /app (the host directory)
+    # because the volume mount overrides /app with the current directory on the host.

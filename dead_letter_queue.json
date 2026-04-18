@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "generated_at": "2026-04-18T18:09:35.311712+00:00",
+    "env": "local",
+    "total_dead_letters": 3
+  },
+  "dead_letters": [
+    {
+      "ticket_id": "TKT-019",
+      "raw_ticket": {
+        "ticket_id": "TKT-019",
+        "customer_email": "irene.castillo@email.com",
+        "subject": "General question about returns",
+        "body": "Hello, what is your return policy for electronics? And do you offer exchanges?",
+        "source": "ticket_queue",
+        "created_at": "2024-03-15T16:00:00Z",
+        "tier": 1,
+        "expected_action": "general policy question — search knowledge base, answer clearly with return windows and exchange process"
+      },
+      "error": "Exhausted 3 retries",
+      "traceback": "NoneType: None\n",
+      "attempts": 3,
+      "failed_at": "2026-04-18T18:09:34.301720+00:00"
+    },
+    {
+      "ticket_id": "TKT-003",
+      "raw_ticket": {
+        "ticket_id": "TKT-003",
+        "customer_email": "carol.nguyen@email.com",
+        "subject": "Coffee maker stopped working",
+        "body": "My BrewMaster coffee maker (ORD-1003) stopped heating water about 2 weeks ago. It's clearly a defect. I want a replacement or refund.",
+        "source": "ticket_queue",
+        "created_at": "2024-03-15T14:30:00Z",
+        "tier": 1,
+        "expected_action": "return window expired but warranty active — escalate as warranty claim, not refund"
+      },
+      "error": "Exhausted 3 retries",
+      "traceback": "NoneType: None\n",
+      "attempts": 3,
+      "failed_at": "2026-04-18T18:09:35.293876+00:00"
+    },
+    {
+      "ticket_id": "TKT-009",
+      "raw_ticket": {
+        "ticket_id": "TKT-009",
+        "customer_email": "irene.castillo@email.com",
+        "subject": "Refund already done?",
+        "body": "Hi I submitted a refund for my headphones (ORD-1009) a few days ago. Can you confirm it went through? I haven't seen the money yet.",
+        "source": "ticket_queue",
+        "created_at": "2024-03-15T11:00:00Z",
+        "tier": 1,
+        "expected_action": "refund already processed — confirm status, advise 5-7 business days for bank processing"
+      },
+      "error": "Exhausted 3 retries",
+      "traceback": "NoneType: None\n",
+      "attempts": 3,
+      "failed_at": "2026-04-18T18:09:35.298301+00:00"
+    }
+  ]
+}
